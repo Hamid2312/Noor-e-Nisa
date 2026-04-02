@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
 import { Search, ShoppingBag, Menu, X, Heart, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
+import CartDrawer from './CartDrawer';
+import WishlistDrawer from './WishlistDrawer';
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const { state } = useCart();
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+  const { state: cartState } = useCart();
+  const { state: wishlistState } = useWishlist();
 
   // Close the menu when search is toggled open/closed
   const toggleSearch = () => {
@@ -25,13 +32,13 @@ const Header: React.FC = () => {
   };
 
   const navItems = [
-    'New Arrivals',
-    'Lawn Collection',
-    'Chiffon',
-    'Formal Wear',
-    'Casual Wear',
-    'Bridal',
-    'Sale'
+    { name: 'New Arrivals', path: '/category/new-arrivals' },
+    { name: 'Lawn Collection', path: '/category/lawn-collection' },
+    { name: 'Chiffon', path: '/category/chiffon' },
+    { name: 'Formal Wear', path: '/category/formal-wear' },
+    { name: 'Casual Wear', path: '/category/casual-wear' },
+    { name: 'Bridal', path: '/category/bridal' },
+    { name: 'Sale', path: '/category/sale' }
   ];
 
   return (
@@ -55,28 +62,30 @@ const Header: React.FC = () => {
             className="flex-shrink-0 cursor-pointer"
             whileHover={{ scale: 1.05 }}
           >
-            <h1 className="text-3xl font-playfair font-extrabold text-pink-700 tracking-wider">
-              Noor-e-Nisa
-            </h1>
-            <p className="text-xs text-gray-600 font-inter">Pakistani Elegance</p>
+            <Link to="/">
+              <h1 className="text-3xl font-playfair font-extrabold text-pink-700 tracking-wider">
+                Noor-e-Nisa
+              </h1>
+              <p className="text-xs text-gray-600 font-inter">Pakistani Elegance</p>
+            </Link>
           </motion.div>
 
           {/* Desktop Navigation - Hidden on mobile */}
           <nav className="hidden lg:block"> {/* Changed md:block to lg:block for a cleaner main header on tablets */}
             <ul className="flex space-x-8">
-              {navItems.map((item, index) => (
+              {navItems.map((item) => (
                 <motion.li
-                  key={item}
+                  key={item.name}
                   whileHover={{ scale: 1.05, color: '#DB2777' }} // Hover effect on text
                   whileTap={{ scale: 0.98 }}
                   className="list-none"
                 >
-                  <a
-                    href="#"
+                  <Link
+                    to={item.path}
                     className="text-gray-700 hover:text-pink-600 font-inter font-semibold transition-colors duration-200"
                   >
-                    {item}
-                  </a>
+                    {item.name}
+                  </Link>
                 </motion.li>
               ))}
             </ul>
@@ -109,28 +118,40 @@ const Header: React.FC = () => {
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="p-2 text-gray-600 hover:text-pink-600 focus:outline-none hidden sm:block"
+              onClick={() => setIsWishlistOpen(true)}
+              className="relative p-2 text-gray-600 hover:text-pink-600 focus:outline-none hidden sm:block"
               aria-label="Wishlist"
             >
               <Heart size={22} />
+              {wishlistState.items.length > 0 && (
+                <motion.span
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  key={wishlistState.items.length}
+                  className="absolute -top-1 -right-1 bg-pink-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold"
+                >
+                  {wishlistState.items.length}
+                </motion.span>
+              )}
             </motion.button>
 
             {/* Cart - Always visible */}
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
+              onClick={() => setIsCartOpen(true)}
               className="relative p-2 text-gray-600 hover:text-pink-600 focus:outline-none"
-              aria-label={`Shopping Cart with ${state.itemCount} items`}
+              aria-label={`Shopping Cart with ${cartState.itemCount} items`}
             >
               <ShoppingBag size={22} />
-              {state.itemCount > 0 && (
+              {cartState.itemCount > 0 && (
                 <motion.span
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  key={state.itemCount} // Key to trigger animation on count change
+                  key={cartState.itemCount} // Key to trigger animation on count change
                   className="absolute -top-1 -right-1 bg-pink-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold"
                 >
-                  {state.itemCount}
+                  {cartState.itemCount}
                 </motion.span>
               )}
             </motion.button>
@@ -185,30 +206,30 @@ const Header: React.FC = () => {
               <ul className="space-y-2">
                 {/* Include primary actions in mobile menu too */}
                 <li className="sm:hidden"> 
-                  <a href="#" className="flex items-center py-2 text-gray-700 hover:text-pink-600 font-inter font-medium border-b border-gray-100">
+                  <Link to="/" className="flex items-center py-2 text-gray-700 hover:text-pink-600 font-inter font-medium border-b border-gray-100">
                     <User size={18} className="mr-3" /> Account
-                  </a>
+                  </Link>
                 </li>
                 <li className="sm:hidden">
-                  <a href="#" className="flex items-center py-2 text-gray-700 hover:text-pink-600 font-inter font-medium border-b border-gray-100">
+                  <button onClick={() => { setIsWishlistOpen(true); setIsMenuOpen(false); }} className="w-full flex items-center py-2 text-gray-700 hover:text-pink-600 font-inter font-medium border-b border-gray-100">
                     <Heart size={18} className="mr-3" /> Wishlist
-                  </a>
+                  </button>
                 </li>
                 {/* Navigation Items */}
                 {navItems.map((item, index) => (
                   <motion.li
-                    key={item}
+                    key={item.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.05 }} // Faster stagger for better feel
                   >
-                    <a
-                      href="#"
+                    <Link
+                      to={item.path}
                       className="block py-3 text-gray-700 hover:text-pink-600 font-inter font-medium text-base transition-colors duration-200 border-b border-gray-100 last:border-b-0"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      {item}
-                    </a>
+                      {item.name}
+                    </Link>
                   </motion.li>
                 ))}
               </ul>
@@ -216,6 +237,9 @@ const Header: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+      <WishlistDrawer isOpen={isWishlistOpen} onClose={() => setIsWishlistOpen(false)} />
     </header>
   );
 };

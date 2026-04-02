@@ -1,21 +1,28 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Star, ShoppingBag } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 
 interface ProductCardProps {
   product: Product;
 }
 
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+  const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
-  const [isLiked, setIsLiked] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const { dispatch } = useCart();
+  
+  const { dispatch: cartDispatch } = useCart();
+  const { state: wishlistState, dispatch: wishlistDispatch } = useWishlist();
 
-  const handleAddToCart = () => {
-    dispatch({
+  const isLiked = wishlistState.items.some(item => item.id === product.id);
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    cartDispatch({
       type: 'ADD_ITEM',
       payload: {
         product,
@@ -23,6 +30,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         color: product.colors[0]
       }
     });
+  };
+
+  const toggleWishlist = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    wishlistDispatch({ type: 'TOGGLE_ITEM', payload: product });
   };
 
   const formatPrice = (price: number) => {
@@ -39,9 +51,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
+      className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={() => navigate(`/product/${product.id}`)}
     >
       {/* Image Container */}
       <div className="relative overflow-hidden">
@@ -59,7 +72,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             {product.images.map((_, index) => (
               <button
                 key={index}
-                onClick={() => setCurrentImageIndex(index)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setCurrentImageIndex(index);
+                }}
                 className={`w-2 h-2 rounded-full transition-colors duration-200 ${
                   index === currentImageIndex ? 'bg-white' : 'bg-white/50'
                 }`}
@@ -77,7 +93,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            onClick={() => setIsLiked(!isLiked)}
+            onClick={toggleWishlist}
             className={`p-3 rounded-full shadow-lg transition-colors duration-200 ${
               isLiked ? 'bg-red-500 text-white' : 'bg-white text-gray-600 hover:text-red-500'
             }`}

@@ -1,153 +1,142 @@
 import React from 'react';
-import img from '/src/images , assets/banner.png';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight, Star, Sparkles, ShieldCheck } from 'lucide-react';
 
 const Hero: React.FC = () => {
+  const navigate = useNavigate();
   return (
-    <section className="relative bg-gradient-to-br from-rose-50 via-pink-50 to-red-50 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-24"> {/* Adjusted vertical padding */}
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center"> {/* Adjusted gap */}
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6 md:space-y-8 text-center lg:text-left" // Centered text on mobile, left on larger screens
-          >
-            <div className="space-y-3 md:space-y-4">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                className="flex items-center justify-center lg:justify-start space-x-2" // Centered stars on mobile
-              >
-                <div className="flex text-pink-400"> {/* Changed accent to pink for consistency */}
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={18} fill="currentColor" className="md:size-20" /> 
-                  ))}
-                </div>
-                <span className="text-gray-600 font-inter text-sm md:text-base">Trusted by 10,000+ customers</span>
-              </motion.div>
+    <section className="relative overflow-hidden bg-gray-900 min-h-[90vh] flex items-center">
+      {/* Background Subtle Gradient Glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-rose-900/20 via-gray-900 to-black pointer-events-none"></div>
 
-              <motion.h1
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 lg:py-12">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+          
+          {/* Left Column: Typography & CTAs */}
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, ease: 'easeOut' }}
+            className="space-y-8"
+          >
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10"
+            >
+              <Sparkles size={16} className="text-rose-400" />
+              <span className="font-inter text-sm font-semibold tracking-widest uppercase text-rose-50">New Eid Collection</span>
+            </motion.div>
+
+            <h1 className="text-5xl sm:text-7xl lg:text-[5.5rem] font-playfair font-bold leading-[1.1]">
+              <motion.span 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="text-4xl sm:text-5xl lg:text-6xl font-playfair font-bold text-gray-900 leading-tight" // Responsive text sizes
+                transition={{ delay: 0.5 }}
+                className="block text-transparent bg-clip-text bg-gradient-to-r from-rose-200 to-pink-100"
+              >
+                Timeless
+              </motion.span>
+              <motion.span 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7 }}
+                className="block mt-2 text-white"
               >
                 Elegance
-                <span className="text-pink-600"> Redefined</span> {/* Changed primary to pink for consistency */}
-              </motion.h1>
+              </motion.span>
+            </h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="text-base md:text-lg lg:text-xl text-gray-600 font-inter leading-relaxed max-w-lg mx-auto lg:mx-0" // Responsive text size and max-width for readability
-              >
-                Discover our exquisite collection of Pakistani ladies' dresses. 
-                From traditional lawn suits to modern formal wear, find your perfect style.
-              </motion.p>
-            </div>
-
-            <motion.div
+            <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" // Centered buttons on mobile
+              transition={{ delay: 0.9 }}
+              className="text-lg sm:text-xl font-inter text-gray-400 leading-relaxed max-w-lg"
             >
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="bg-pink-600 hover:bg-pink-700 text-white px-6 py-3 md:px-8 md:py-4 rounded-lg font-inter font-semibold text-base md:text-lg transition-colors duration-200 flex items-center justify-center group w-full sm:w-auto" // Full width on small screens, auto on sm+
-              >
-                Shop Collection
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform duration-200" size={20} />
-              </motion.button>
+              Refining modern modesty. Step into beautifully crafted Pakistani unstitched and prêt collections designed for the soulful woman.
+            </motion.p>
 
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="border-2 border-pink-600 text-pink-600 hover:bg-pink-600 hover:text-white px-6 py-3 md:px-8 md:py-4 rounded-lg font-inter font-semibold text-base md:text-lg transition-all duration-200 w-full sm:w-auto" // Full width on small screens, auto on sm+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1 }}
+              className="flex flex-col sm:flex-row gap-4 pt-6"
+            >
+              <button
+                onClick={() => navigate('/category/new-arrivals')}
+                className="group relative px-8 py-4 bg-gradient-to-r from-rose-600 to-rose-500 rounded-full font-inter font-bold text-lg text-white overflow-hidden shadow-[0_0_20px_rgba(225,29,72,0.4)] hover:shadow-[0_0_30px_rgba(225,29,72,0.6)] transition-all duration-300 w-full sm:w-auto flex items-center justify-center gap-3"
+              >
+                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
+                <span className="relative z-10 drop-shadow-md">Shop Collection</span>
+                <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform drop-shadow-md" />
+              </button>
+              
+              <button
+                onClick={() => navigate('/category/lawn-suits')}
+                className="group px-8 py-4 bg-transparent rounded-full font-inter font-bold text-lg text-white border-2 border-white/20 hover:border-white hover:bg-white/5 transition-all duration-300 w-full sm:w-auto flex items-center justify-center"
               >
                 View Lookbook
-              </motion.button>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 pt-6 md:pt-8 border-t border-gray-200 mt-8" // Adjusted gap and top margin, responsive grid
-            >
-              <div className="text-center">
-                <div className="text-xl md:text-2xl font-bold text-pink-600 font-playfair">500+</div>
-                <div className="text-gray-600 font-inter text-sm md:text-base">Designs</div>
-              </div>
-              <div className="text-center">
-                <div className="text-xl md:text-2xl font-bold text-pink-600 font-playfair">10K+</div>
-                <div className="text-gray-600 font-inter text-sm md:text-base">Happy Customers</div>
-              </div>
-              <div className="text-center col-span-2 md:col-span-1"> {/* Spans 2 cols on mobile for better layout if only 3 items, otherwise 1 */}
-                <div className="text-xl md:text-2xl font-bold text-pink-600 font-playfair">24/7</div>
-                <div className="text-gray-600 font-inter text-sm md:text-base">Support</div>
-              </div>
+              </button>
             </motion.div>
           </motion.div>
 
-          {/* Right Content - Hero Image */}
+          {/* Right Column: Hero Image Frame */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative order-first lg:order-last" // Image appears above text on mobile, next to it on desktop
+            transition={{ duration: 1, ease: 'easeOut', delay: 0.2 }}
+            className="relative flex justify-center lg:justify-end mt-12 lg:mt-0"
           >
-            <div className="relative">
-              <motion.div
-                animate={{ 
-                  y: ["0%", "-2%", "0%"], // Subtle floating animation
-                  transition: { duration: 4, ease: "easeInOut", repeat: Infinity }
-                }}
-                className="rounded-2xl overflow-hidden shadow-2xl"
-              >
-                <img
-                  src={img}
-                  alt="Beautiful Pakistani dress"
-                  className="w-full h-[400px] md:h-[500px] lg:h-[600px] object-cover" // Responsive height for image
-                />
-              </motion.div>
-
-              {/* Floating Badge - Hidden on small screens, adjusted for medium screens */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1 }}
-                className="absolute top-4 right-4 bg-red-500 text-white px-4 py-2 rounded-full font-inter font-bold shadow-lg text-sm hidden sm:block md:top-8 md:right-8 lg:-top-4 lg:-right-4" // Responsive positioning, hidden on mobile
-              >
-                New Collection
-              </motion.div>
-
-              {/* Floating Price Card - Hidden on small screens, adjusted for medium screens */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.2 }}
-                className="absolute bottom-4 left-4 bg-white rounded-xl shadow-xl p-4 md:p-6 text-center hidden sm:block md:bottom-8 md:left-8 lg:-bottom-6 lg:-left-6" // Responsive positioning, hidden on mobile
-              >
-                <div className="text-xs md:text-sm text-gray-600 font-inter">Starting from</div>
-                <div className="text-xl md:text-2xl font-bold text-pink-600 font-playfair">PKR 2,999</div>
-                <div className="text-xs md:text-sm text-green-600 font-inter">Free Shipping</div>
-              </motion.div>
+            {/* Main Image Frame container */}
+            <div className="relative w-full max-w-md xl:max-w-lg aspect-[4/5] rounded-[2rem] overflow-hidden shadow-[0_0_40px_rgba(244,63,94,0.15)] hover:shadow-[0_0_60px_rgba(244,63,94,0.25)] border border-white/20 group transition-shadow duration-500">
+              <img 
+                src="/assets/hero_banner.png" 
+                alt="Luxury Pakistani Fashion" 
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" 
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/10 to-transparent"></div>
             </div>
+            
+            {/* Floating Glass Badge 1 */}
+            <motion.div 
+               animate={{ y: [0, -12, 0] }}
+               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+               className="absolute top-10 -left-6 sm:-left-12 bg-gray-900/60 backdrop-blur-xl border border-white/10 p-4 rounded-2xl shadow-2xl flex items-center gap-4"
+            >
+              <div className="bg-rose-500/20 p-2 rounded-full">
+                <ShieldCheck size={24} className="text-rose-400" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-white font-inter tracking-wide">100% Authentic</p>
+                <p className="text-xs text-gray-400 font-inter">Premium Fabric</p>
+              </div>
+            </motion.div>
+
+            {/* Floating Glass Badge 2 */}
+            <motion.div 
+               animate={{ y: [0, 10, 0] }}
+               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+               className="absolute bottom-10 -right-4 sm:-right-8 bg-gray-900/80 backdrop-blur-xl border border-white/10 p-5 rounded-2xl shadow-2xl max-w-[220px]"
+            >
+              <div className="flex -space-x-3 mb-3">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="Customer" className="w-10 h-10 rounded-full border-2 border-gray-800 object-cover" />
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop" alt="Customer" className="w-10 h-10 rounded-full border-2 border-gray-800 object-cover" />
+                <img src="https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=100&auto=format&fit=crop" alt="Customer" className="w-10 h-10 rounded-full border-2 border-gray-800 object-cover" />
+              </div>
+              <div className="flex text-rose-400 mb-1">
+                {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
+              </div>
+              <p className="text-xs font-inter font-medium text-gray-300 leading-tight">
+                Loved by highly <span className="text-white font-bold block">satisfying 10,000+ women</span>
+              </p>
+            </motion.div>
+
           </motion.div>
+
         </div>
       </div>
-
-      {/* Background Decorations - Adjusted sizes and positions for responsiveness */}
-      <div className="absolute top-0 right-0 w-48 h-48 sm:w-64 sm:h-64 bg-pink-100 rounded-full -translate-y-24 translate-x-24 opacity-50"></div>
-      <div className="absolute bottom-0 left-0 w-32 h-32 sm:w-48 sm:h-48 bg-red-100 rounded-full translate-y-16 -translate-x-16 opacity-50"></div>
     </section>
   );
 };
